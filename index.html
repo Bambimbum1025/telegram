@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verifikasi Anggota Indonesia</title>
+</head>
+<body>
+  <h2>🔍 Memverifikasi lokasi Anda...</h2>
+  <p id="result">Silakan tunggu...</p>
+
+  <script>
+    fetch("https://vpnapi.io/api/?key=TP6Fnmi1UkQEyTkeN8KbduBKUVFlpT7I")
+      .then(res => res.json())
+      .then(data => {
+        const country = data.location.country.code;
+        const isVPN = data.security.vpn;
+
+        if (country === "ID" && !isVPN) {
+          window.location.href = "https://t.me/+Bt1W2eFaXghhOWI1";
+        } else {
+          document.getElementById("result").innerHTML = `
+            ❌ Akses ditolak. <br>
+            Grup ini hanya untuk pengguna dari Indonesia tanpa VPN.`;
+        }
+      })
+      .catch(() => {
+        document.getElementById("result").innerText = "Gagal memverifikasi lokasi.";
+      });
+  </script>
+</body>
+</html>
